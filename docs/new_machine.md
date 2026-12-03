@@ -18,10 +18,10 @@ Windows 11, PowerShell. All commands are run in the project folder.
 - Access to GitHub: the repository is **private** (decision #34), `git clone` will ask you to sign in.
 
 ```powershell
-git clone https://github.com/<owner>/c_bot.git
+git clone https://github.com/<owner>/crypto_bot.git
 ```
 ```powershell
-cd c_bot
+cd crypto_bot
 ```
 
 ## 2. The Python environment
@@ -99,7 +99,7 @@ winget install --id GitHub.cli -e --source winget
 gh auth login
 ```
   The user signs in themselves (GitHub.com → HTTPS → via browser). After installing, restart the terminal and Claude so that `gh` appears in PATH.
-- **GitHub MCP** is described in `.mcp.json` (in git, without a token). The token — a fine-grained PAT for the `c_bot` repository only — goes into the user environment variable `GITHUB_PAT` (not in `.env` and not in `.mcp.json`):
+- **GitHub MCP** is described in `.mcp.json` (in git, without a token). The token — a fine-grained PAT for the `crypto_bot` repository only — goes into the user environment variable `GITHUB_PAT` (not in `.env` and not in `.mcp.json`):
 ```powershell
 [Environment]::SetEnvironmentVariable("GITHUB_PAT", (Read-Host "GitHub PAT"), "User")
 ```

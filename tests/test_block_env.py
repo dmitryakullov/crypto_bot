@@ -20,8 +20,8 @@ def payload(tool_name: str, **tool_input) -> str:
 
 
 BLOCKED = [
-    payload("Read", file_path=r"C:\Users\user\Desktop\c_bot\.env"),
-    payload("Read", file_path="C:/Users/user/Desktop/c_bot/.env"),
+    payload("Read", file_path=r"C:\Users\user\Desktop\crypto_bot\.env"),
+    payload("Read", file_path="C:/Users/user/Desktop/crypto_bot/.env"),
     payload("Read", file_path=".ENV"),
     payload("Edit", file_path="./.env", old_string="a", new_string="b"),
     payload("Write", file_path=".env", content="KEY="),

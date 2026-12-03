@@ -21,7 +21,7 @@ if [ "${1:-}" = "--optional" ]; then
 fi
 
 if [ $# -lt 1 ]; then
-    echo "c_bot hook: run.sh needs a script name; the tool call is blocked." >&2
+    echo "crypto_bot hook: run.sh needs a script name; the tool call is blocked." >&2
     exit 2
 fi
 
@@ -51,7 +51,7 @@ if command -v py >/dev/null 2>&1 && py -3 -c '' </dev/null >/dev/null 2>&1; then
     exec py -3 "$script" "$@"
 fi
 
-message="c_bot hook: no working Python found (.venv, python3, python, py)"
+message="crypto_bot hook: no working Python found (.venv, python3, python, py)"
 if [ "$optional" = 1 ]; then
     printf '{"systemMessage": "%s; %s was not run."}\n' "$message" "$name"
     exit 0

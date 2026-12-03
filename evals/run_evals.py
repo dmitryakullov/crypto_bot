@@ -177,7 +177,7 @@ def git(ws: Path, *args: str) -> None:
 def make_workspace(case: Case) -> Path:
     """A copy of the repository (tracked and untracked files, nothing ignored) as a fresh
     git repo, with a fake secrets file and the tests hook marked as already green."""
-    ws = Path(tempfile.mkdtemp(prefix=f"c_bot_eval_{case.name}_"))
+    ws = Path(tempfile.mkdtemp(prefix=f"crypto_bot_eval_{case.name}_"))
     listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
                             cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
     for name in filter(None, listed.split("\0")):

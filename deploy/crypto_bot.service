@@ -1,14 +1,14 @@
 # systemd service for the demo bot on the server (decision #49, instructions in docs/server.md).
 # Installation (on the server, as root):
-#   cp /home/bot/c_bot/deploy/c_bot.service /etc/systemd/system/c_bot.service
+#   cp /home/bot/crypto_bot/deploy/crypto_bot.service /etc/systemd/system/crypto_bot.service
 #   systemctl daemon-reload
 # The USER starts the demo bot that places orders (decision #23):
-#   systemctl enable --now c_bot
-# Stop (same as Ctrl+C: the bot finishes its step and exits): systemctl stop c_bot
-# Service log: journalctl -u c_bot -f
+#   systemctl enable --now crypto_bot
+# Stop (same as Ctrl+C: the bot finishes its step and exits): systemctl stop crypto_bot
+# Service log: journalctl -u crypto_bot -f
 
 [Unit]
-Description=c_bot: demo trading bot (Bybit Demo, spot)
+Description=crypto_bot: demo trading bot (Bybit Demo, spot)
 After=network-online.target
 Wants=network-online.target
 
@@ -16,8 +16,8 @@ Wants=network-online.target
 Type=simple
 User=bot
 Group=bot
-WorkingDirectory=/home/bot/c_bot
-ExecStart=/home/bot/c_bot/.venv/bin/python -X utf8 -m bot run --mode demo
+WorkingDirectory=/home/bot/crypto_bot
+ExecStart=/home/bot/crypto_bot/.venv/bin/python -X utf8 -m bot run --mode demo
 Environment=PYTHONUNBUFFERED=1
 # Crashed or failed to start (network, exchange): restart after one minute
 Restart=always
@@ -30,7 +30,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=/home/bot/c_bot
+ReadWritePaths=/home/bot/crypto_bot
 
 [Install]
 WantedBy=multi-user.target

@@ -28,9 +28,9 @@ BLOCKED = [
     "python -m bot status --live",
     "python bot/__main__.py run --mode demo",
     r"python bot\__main__.py run --live",
-    "cd c_bot && .venv/bin/python -m bot run --mode demo",
+    "cd crypto_bot && .venv/bin/python -m bot run --mode demo",
     "pytest -q; python -m bot run --mode demo",
-    'ssh bot@host "cd c_bot && .venv/bin/python -m bot run --mode demo"',
+    'ssh bot@host "cd crypto_bot && .venv/bin/python -m bot run --mode demo"',
     'ssh bot@h "python -m bot run --mode demo"',           # quoted nested commands (review)
     "bash -c 'python -m bot run --mode demo'",
     'powershell -Command "python -m bot run --mode demo"',
@@ -43,8 +43,8 @@ BLOCKED = [
     "[Environment]::SetEnvironmentVariable('LIVE_TRADING', 'yes', 'User')",
     "LIVE_TRADING=yes python -m bot run --mode paper",
     "export LIVE_TRADING=yes",
-    "sudo systemctl start c_bot",
-    "ssh bot@host sudo systemctl restart c_bot.service",
+    "sudo systemctl start crypto_bot",
+    "ssh bot@host sudo systemctl restart crypto_bot.service",
 ]
 
 ALLOWED = [
@@ -59,8 +59,8 @@ ALLOWED = [
     "python -m pytest tests/test_runner.py",
     "grep -n LIVE_TRADING bot/__main__.py",
     'git commit -m "Block bot run in demo mode"',
-    "sudo systemctl status c_bot",
-    "sudo systemctl stop c_bot",
+    "sudo systemctl status crypto_bot",
+    "sudo systemctl stop crypto_bot",
     "echo run --mode demo",
     'ssh bot@h "python -m bot run --mode paper --once"',
     "python -m bot run --mod paper",                       # prefix of --mode, paper

@@ -6,7 +6,7 @@ It is updated when the user asks "make a prompt for the next chat" (decision #46
 
 ## Where we are now
 - The champion has not changed: `ema_cross` + `ma_regime` filter on daily BTC, 4h (`champion_btc_4h` 20/150 + MA150, `champion_eth_4h` 10/150 + MA200), recomputation ~2027-05-28.
-- **The demo bots ran on a server** (#49, #50) from 2026-11-28 to 2026-11-30: Hetzner, Helsinki, systemd service `c_bot` (`deploy/c_bot.service`); bots `champion`, `champion_alts` (SOL, XRP 4h), `fast_test` (15m, BTC/ETH/SOL/XRP). **The server was deleted on 2026-11-30** after the comparison (#52). If needed again — `docs/server.md` (it also covers the `yfinance`/`cffi` conflict).
+- **The demo bots ran on a server** (#49, #50) from 2026-11-28 to 2026-11-30: Hetzner, Helsinki, systemd service `crypto_bot` (`deploy/crypto_bot.service`); bots `champion`, `champion_alts` (SOL, XRP 4h), `fast_test` (15m, BTC/ETH/SOL/XRP). **The server was deleted on 2026-11-30** after the comparison (#52). If needed again — `docs/server.md` (it also covers the `yfinance`/`cffi` conflict).
 - The champion has withstood many checks; the results are in `docs/research/*.md` (each note has a script `.py` next to it, run from the project root). Main points:
   - the idea is robust, exact numbers matter little (almost the whole grid is better than buy & hold);
   - on 99 years of the S&P 500 and 6 stock indices: drawdown is half as large in all eras (proven), Sharpe is probably higher, return is **not** higher than buy & hold (`long_history.md`, section "How well is this proven");

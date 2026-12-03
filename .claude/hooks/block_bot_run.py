@@ -6,7 +6,7 @@ Blocked (decisions #7, #23, CLAUDE.md "Security rules"):
 - `python -m bot run` unless the mode is explicitly `--mode paper` (without --mode the mode
   comes from runtime.mode of whatever config is passed, so it could be demo);
 - setting LIVE_TRADING in the environment;
-- starting the server service: `systemctl start|restart|enable|reload c_bot`.
+- starting the server service: `systemctl start|restart|enable|reload crypto_bot`.
 
 Allowed: everything else, including `run --mode paper`, `status`, `compare --mode demo`
 (reads logs), `demo-check` (reads the balance) and backtests.
@@ -35,7 +35,7 @@ LIVE_ENV = re.compile(
 # (argparse then fails), "--mo" is already --mode; "--l" is only --live.
 MODE_OPTION, MODE_MIN_PREFIX = "--mode", 4
 LIVE_OPTION, LIVE_MIN_PREFIX = "--live", 3
-SERVICE = re.compile(r"\bsystemctl\b[^;&|\n]*\b(start|restart|enable|reload)\b[^;&|\n]*\bc_bot\b")
+SERVICE = re.compile(r"\bsystemctl\b[^;&|\n]*\b(start|restart|enable|reload)\b[^;&|\n]*\bcrypto_bot\b")
 
 REASON_LIVE = (
     "Claude never runs the bot in live mode and never sends real orders "
