@@ -1,0 +1,5 @@
+# Research-only dependencies (decision #42). Not needed by the bot or the tests.
+# yfinance pulls curl-cffi, which wants cffi>=2.1.1 while ccxt pins cffi==2.0.0,
+# so install this file separately, after requirements.txt; pip check will warn,
+# which does not affect the bot or the research scripts.
+yfinance==1.8.0

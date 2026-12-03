@@ -1,0 +1,262 @@
+{
+  "exchange": {
+    "id": "bybit",
+    "market_type": "spot"
+  },
+  "quote_currency": "USDT",
+  "symbols": ["BTC/USDT", "ETH/USDT"],
+  "validation_symbols": ["BNB/USDT", "XRP/USDT", "LTC/USDT", "ADA/USDT", "TRX/USDT",
+                         "XLM/USDT", "ETC/USDT", "SOL/USDT", "LINK/USDT", "UNI/USDT",
+                         "XMR/USDT", "ZEC/USDT", "DASH/USDT", "PAXG/USDT",
+                         "DOGE/USDT", "AVAX/USDT", "DOT/USDT", "ATOM/USDT", "NEAR/USDT",
+                         "ALGO/USDT", "FIL/USDT", "EOS/USDT", "NEO/USDT", "XTZ/USDT"],
+  "timeframes": ["1h", "4h", "1d"],
+  "history": {
+    "sources": ["binance", "bybit"],
+    "start": "2017-08-17",
+    "end": null
+  },
+  "backtest": {
+    "data_source": "binance",
+    "initial_capital": 1000,
+    "fee_rate": 0.001,
+    "slippage_rate": 0.0005,
+    "train_ratio": 0.7,
+    "benchmark": "buy_and_hold"
+  },
+  "strategies": [
+    {
+      "name": "ema_cross",
+      "enabled": true,
+      "params": { "fast": 20, "slow": 50 }
+    },
+    {
+      "name": "donchian_breakout",
+      "enabled": true,
+      "params": { "entry_period": 20, "exit_period": 10 }
+    },
+    {
+      "id": "ema_cross_ma200",
+      "name": "ema_cross",
+      "enabled": true,
+      "params": { "fast": 20, "slow": 50 },
+      "filter": { "name": "ma_regime", "params": { "period": 200, "reference_symbol": "BTC/USDT" } },
+      "grid": {
+        "fast": [10, 20, 30],
+        "slow": [50, 100, 150],
+        "filter.period": [100, 150, 200, 250]
+      }
+    },
+    {
+      "id": "champion_btc_4h",
+      "name": "ema_cross",
+      "enabled": true,
+      "params": { "fast": 20, "slow": 150 },
+      "filter": { "name": "ma_regime", "params": { "period": 150, "reference_symbol": "BTC/USDT" } }
+    },
+    {
+      "id": "champion_eth_4h",
+      "name": "ema_cross",
+      "enabled": true,
+      "params": { "fast": 10, "slow": 150 },
+      "filter": { "name": "ma_regime", "params": { "period": 200, "reference_symbol": "BTC/USDT" } }
+    },
+    {
+      "id": "fast_test_15m",
+      "name": "ema_cross",
+      "enabled": false,
+      "params": { "fast": 20, "slow": 50 }
+    },
+    {
+      "id": "ema_cross_halving",
+      "name": "ema_cross",
+      "enabled": true,
+      "params": { "fast": 20, "slow": 50 },
+      "filter": { "name": "halving_cycle", "params": { "bear_start_months": 18, "bear_end_months": 30 } }
+    },
+    {
+      "id": "hold_ma200",
+      "name": "always_in",
+      "enabled": true,
+      "params": {},
+      "filter": { "name": "ma_regime", "params": { "period": 200, "reference_symbol": "BTC/USDT" } }
+    },
+    {
+      "id": "hold_halving",
+      "name": "always_in",
+      "enabled": true,
+      "params": {},
+      "filter": { "name": "halving_cycle", "params": { "bear_start_months": 18, "bear_end_months": 30 } }
+    },
+    {
+      "id": "bb_reversion",
+      "name": "bb_reversion",
+      "enabled": false,
+      "params": { "period": 20, "num_std": 2.0 }
+    },
+    {
+      "id": "bb_reversion_ma200",
+      "name": "bb_reversion",
+      "enabled": false,
+      "params": { "period": 20, "num_std": 2.0 },
+      "filter": { "name": "ma_regime", "params": { "period": 200, "reference_symbol": "BTC/USDT" } }
+    },
+    {
+      "id": "vol_target_hold",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.4, "lookback_days": 30, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t30_l14",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.3, "lookback_days": 14, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t30_l30",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.3, "lookback_days": 30, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t30_l60",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.3, "lookback_days": 60, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t40_l14",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.4, "lookback_days": 14, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t40_l30",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.4, "lookback_days": 30, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t40_l60",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.4, "lookback_days": 60, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t60_l14",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.6, "lookback_days": 14, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t60_l30",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.6, "lookback_days": 30, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "vol_target_hold_t60_l60",
+      "name": "always_in",
+      "enabled": false,
+      "params": {},
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.6, "lookback_days": 60, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "champion_btc_4h_vol",
+      "name": "ema_cross",
+      "enabled": false,
+      "params": { "fast": 20, "slow": 150 },
+      "filter": { "name": "ma_regime", "params": { "period": 150, "reference_symbol": "BTC/USDT" } },
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.4, "lookback_days": 30, "rebalance_threshold": 0.1 } }
+    },
+    {
+      "id": "ema_cross_ma200_vol",
+      "name": "ema_cross",
+      "enabled": false,
+      "params": { "fast": 20, "slow": 50 },
+      "filter": { "name": "ma_regime", "params": { "period": 200, "reference_symbol": "BTC/USDT" } },
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.4, "lookback_days": 30, "rebalance_threshold": 0.1 } },
+      "grid": {
+        "fast": [10, 20, 30],
+        "slow": [50, 100, 150],
+        "filter.period": [100, 150, 200, 250]
+      }
+    },
+    {
+      "id": "champion_eth_4h_vol",
+      "name": "ema_cross",
+      "enabled": false,
+      "params": { "fast": 10, "slow": 150 },
+      "filter": { "name": "ma_regime", "params": { "period": 200, "reference_symbol": "BTC/USDT" } },
+      "sizing": { "name": "vol_target", "params": { "target_vol": 0.4, "lookback_days": 30, "rebalance_threshold": 0.1 } }
+    }
+  ],
+  "rotations": [
+    { "id": "rotation_90", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 90, "cash_filter": false, "direct_switch": true },
+    { "id": "rotation_90_cash", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 90, "cash_filter": true, "direct_switch": true },
+    { "id": "rotation_30", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 30, "cash_filter": false, "direct_switch": true },
+    { "id": "rotation_60", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 60, "cash_filter": false, "direct_switch": true },
+    { "id": "rotation_180", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 180, "cash_filter": false, "direct_switch": true },
+    { "id": "rotation_30_cash", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 30, "cash_filter": true, "direct_switch": true },
+    { "id": "rotation_60_cash", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 60, "cash_filter": true, "direct_switch": true },
+    { "id": "rotation_180_cash", "enabled": false, "assets": ["BTC/USDT", "ETH/USDT"],
+      "lookback_days": 180, "cash_filter": true, "direct_switch": true }
+  ],
+  "risk": {
+    "max_position_pct": 0.5,
+    "daily_loss_limit_pct": 0.05,
+    "stop_file": "STOP"
+  },
+  "runtime": {
+    "mode": "paper",
+    "bots": [
+      {
+        "name": "champion",
+        "capital_usdt": 1000,
+        "pairs": [
+          { "strategy": "champion_btc_4h", "symbol": "BTC/USDT", "timeframe": "4h" },
+          { "strategy": "champion_eth_4h", "symbol": "ETH/USDT", "timeframe": "4h" }
+        ]
+      },
+      {
+        "name": "champion_alts",
+        "capital_usdt": 1000,
+        "max_position_pct": 0.5,
+        "pairs": [
+          { "strategy": "champion_btc_4h", "symbol": "SOL/USDT", "timeframe": "4h" },
+          { "strategy": "champion_btc_4h", "symbol": "XRP/USDT", "timeframe": "4h" }
+        ]
+      },
+      {
+        "name": "fast_test",
+        "capital_usdt": 1000,
+        "max_position_pct": 0.25,
+        "pairs": [
+          { "strategy": "fast_test_15m", "symbol": "BTC/USDT", "timeframe": "15m" },
+          { "strategy": "fast_test_15m", "symbol": "ETH/USDT", "timeframe": "15m" },
+          { "strategy": "fast_test_15m", "symbol": "SOL/USDT", "timeframe": "15m" },
+          { "strategy": "fast_test_15m", "symbol": "XRP/USDT", "timeframe": "15m" }
+        ]
+      }
+    ],
+    "extra_symbols": ["SOL/USDT", "XRP/USDT"],
+    "poll_seconds": 60
+  }
+}

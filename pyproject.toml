@@ -1,0 +1,23 @@
+# Linter and type checker settings (decision #54). pytest settings are in pytest.ini.
+# Run: ruff check .  |  mypy   (both also run in CI: .github/workflows/ci.yml)
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+# One-off research scripts (decision #42 and others) are not linted: they are run once
+# and kept as a record of the calculation.
+extend-exclude = ["docs/research"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+ignore = [
+    "E501",  # long lines: the code is not auto-formatted, readability is judged by eye
+    "B905",  # zip(strict=...): would change behaviour on length mismatch, not a style fix
+]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["bot", ".claude/hooks", "evals"]
+ignore_missing_imports = true
+# pandas-stubs is not used: it reports ~35 false alarms on Timestamp | NaTType unions
+# in otherwise correct pandas code.

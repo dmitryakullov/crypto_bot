@@ -1,0 +1,41 @@
+{
+  "created": "2026-11-27 22:44 UTC",
+  "rule": "A",
+  "p1": 5,
+  "p2": 150,
+  "ma": null,
+  "smoothed_mean_sharpe": 0.4693,
+  "mean_sharpe": 0.4636,
+  "by_index": {
+    "S&P 500": {
+      "sharpe": 0.525,
+      "cagr": 5.728,
+      "dd": -47.509
+    },
+    "Nasdaq": {
+      "sharpe": 0.736,
+      "cagr": 9.272,
+      "dd": -56.918
+    },
+    "Nikkei": {
+      "sharpe": 0.543,
+      "cagr": 6.497,
+      "dd": -35.508
+    },
+    "DAX": {
+      "sharpe": 0.491,
+      "cagr": 6.185,
+      "dd": -38.759
+    },
+    "FTSE": {
+      "sharpe": 0.219,
+      "cagr": 1.779,
+      "dd": -56.742
+    },
+    "Hang Seng": {
+      "sharpe": 0.267,
+      "cagr": 3.031,
+      "dd": -47.838
+    }
+  }
+}

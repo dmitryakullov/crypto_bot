@@ -1,0 +1,27 @@
+{
+  "created": "2026-11-27 22:17 UTC",
+  "data": "SPX/USD 1d 1928-01-03 → 2026-11-27",
+  "rules": {
+    "A": {
+      "strategy": "ema_cross",
+      "p1": 60,
+      "p2": 200,
+      "ma": 200,
+      "smoothed_sharpe": 0.5404,
+      "sharpe": 0.5523,
+      "dd": -34.86,
+      "cagr": 5.66
+    },
+    "B": {
+      "strategy": "donchian_breakout",
+      "p1": 200,
+      "p2": 100,
+      "ma": null,
+      "smoothed_sharpe": 0.4093,
+      "sharpe": 0.4379,
+      "dd": -47.61,
+      "cagr": 4.28
+    }
+  },
+  "main": "A"
+}
